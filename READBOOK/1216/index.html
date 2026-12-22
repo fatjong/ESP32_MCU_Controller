@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hant"><head><meta charset="utf-8">
 <title>兩分耕耘讀書心得</title>
-<meta name="claude:search" content="五頁可左右翻閱的繁體中文讀書心得 APP，主題是用智慧工作、以少量付出換取更大收穫。內容有槓桿插圖、可播放的布若與愛若跑市場故事、三個生活比喻、個人心得筆記，以及勾選後籃子會裝滿番茄的行動清單。扁平插畫風格，番茄紅、湖綠、靛藍與鮮黃色塊。">
+<meta name="claude:search" content="五頁可左右翻閱的繁體中文讀書心得 APP，主題是用智慧工作、以少量付出換取更大收穫。內容有槓桿插圖、可播放的布若與愛若跑市場故事、三個生活比喻、個人心得筆記，以及勾選後籃子會裝滿番茄的行動清單。有輕快的背景音樂與翻頁、腳步、番茄入籃音效，可分別開關。扁平插畫風格，番茄紅、湖綠、靛藍與鮮黃色塊。">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&family=Noto+Sans+TC:wght@400;700&display=swap">
 <style>
@@ -118,18 +118,74 @@ button{font-size:17px;min-height:46px;padding:8px 20px;border:0;border-radius:23
 <g transform="translate(76 418)" style="--s:#1f7f86;--a:#ffd44d"><use href="#man" transform="scale(1.15)"/><path d="M20-108Q44-114 54-142" stroke="#125a60" stroke-width="14" stroke-linecap="round" fill="none"/><circle cx="55" cy="-148" r="9" fill="#f6bd92"/></g><use href="#pot" x="506" y="410"/><use href="#pot" x="546" y="418"/><use href="#pot" x="526" y="384"/></svg></div>
 <div class="txt"><h2>出發前，先裝滿這一籃</h2><p>下次接到任務，花兩分鐘走過這五項。每勾一項，籃子就多兩分收穫。</p><ul id="todo"></ul><p class="big" id="fb" role="status"></p><p>書中最後的提醒是：辛苦卻沒有回報時，該增加的是智慧，不是辛苦。</p><button id="copy">複製我的心得</button><p class="sm" id="msg" role="status">五項清單與計分是依故事整理的練習，不是書中原文。</p></div></section>
 </main>
-<style>nav{display:flex;align-items:center;gap:2px;padding:6px max(8px,env(safe-area-inset-left)) ;background:var(--bg);box-shadow:0 -1px 0 light-dark(#32130d22,#fff3);justify-content:center}nav button{background:none;padding:6px clamp(7px,2.4vw,20px);min-height:44px;white-space:nowrap}nav button[aria-current]{background:var(--red);color:#fff}nav .ar{width:44px;padding:0;flex:none;display:grid;place-items:center}nav .ar:disabled{opacity:.25}nav svg{width:22px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}</style>
-<nav aria-label="頁面"><button class="ar" id="prev" aria-label="上一頁"><svg viewBox="0 0 24 24"><path d="M15 4L7 12L15 20"/></svg></button><button data-go="0">槓桿</button><button data-go="1">故事</button><button data-go="2">比喻</button><button data-go="3">心得</button><button data-go="4">行動</button><button class="ar" id="next" aria-label="下一頁"><svg viewBox="0 0 24 24"><path d="M9 4L17 12L9 20"/></svg></button></nav>
+<style>nav{display:flex;align-items:center;gap:2px;padding:6px max(8px,env(safe-area-inset-left)) ;background:var(--bg);box-shadow:0 -1px 0 light-dark(#32130d22,#fff3);justify-content:center}nav button{background:none;padding:6px clamp(7px,2.4vw,20px);min-height:44px;white-space:nowrap}nav button[aria-current]{background:var(--red);color:#fff}nav .ar{width:44px;padding:0;flex:none;display:grid;place-items:center}nav .ar:disabled{opacity:.25}#snd.off .wv{display:none}#snd:not(.off) .x{display:none}
+#panel{position:fixed;right:max(12px,calc(50vw - 290px));bottom:68px;z-index:5;background:var(--bg);color:var(--ink);border-radius:18px;padding:12px 18px;box-shadow:0 6px 28px #0006;width:236px}#panel[hidden]{display:none}#panel label{display:flex;justify-content:space-between;align-items:center;min-height:44px;gap:14px}#panel input{accent-color:var(--red);margin:0}#panel [type=checkbox]{width:26px;height:26px}#panel [type=range]{width:130px;height:44px}
+@media(max-width:480px){nav #prev,nav #next{display:none}}
+nav svg{width:22px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}</style>
+<nav aria-label="頁面"><button class="ar" id="prev" aria-label="上一頁"><svg viewBox="0 0 24 24"><path d="M15 4L7 12L15 20"/></svg></button><button data-go="0">槓桿</button><button data-go="1">故事</button><button data-go="2">比喻</button><button data-go="3">心得</button><button data-go="4">行動</button><button class="ar" id="next" aria-label="下一頁"><svg viewBox="0 0 24 24"><path d="M9 4L17 12L9 20"/></svg></button><button class="ar" id="snd" aria-label="聲音設定" aria-expanded="false" aria-controls="panel"><svg viewBox="0 0 24 24"><path d="M3 9.5V14.5H7L12 19V5L7 9.5Z"/><path class="wv" d="M16 9Q18.5 12 16 15M19 6Q23.5 12 19 18"/><path class="x" d="M16.5 9.5L21.5 14.5M21.5 9.5L16.5 14.5"/></svg></button></nav>
+<div id="panel" hidden><label for="mOn">背景音樂<input type="checkbox" id="mOn" checked></label><label for="sOn">音效<input type="checkbox" id="sOn" checked></label><label for="vol">音量<input type="range" id="vol" min="0" max="100" value="60"></label></div>
 <script>
 {
 const $=i=>document.getElementById(i),all=q=>[...document.querySelectorAll(q)],wait=t=>new Promise(r=>setTimeout(r,t));
 const book=$('book'),pages=all('section');let cur=0;
+
+// 聲音：全部用 Web Audio 即時合成，不需要音檔
+let ac,out,mus,fx,tone,noise,tick,step=0,next=0;
+const hz=m=>440*2**((m-69)/12);
+const conf=()=>({m:$('mOn').checked,s:$('sOn').checked,v:+$('vol').value});
+function voice(m,t,d,v,to,type='triangle'){const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=hz(m);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.008);g.gain.exponentialRampToValueAtTime(.0008,t+d);o.connect(g).connect(to);o.start(t);o.stop(t+d+.02);return o}
+function puff(t,d,v,freq,to,end=freq,q=1){const b=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();b.buffer=noise;b.loop=true;f.type='bandpass';f.Q.value=q;f.frequency.setValueAtTime(freq,t);f.frequency.exponentialRampToValueAtTime(end,t+d);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+d*.25);g.gain.exponentialRampToValueAtTime(.0008,t+d);b.connect(f).connect(g).connect(to);b.start(t);b.stop(t+d+.02)}
+// 八小節旋律，每小節八個八分音符，0 是休止
+const tune=[76,79,0,81,79,0,76,0, 72,0,76,0,74,72,69,0, 69,72,0,77,76,0,74,72, 74,0,0,71,74,0,79,0, 79,0,81,79,76,0,72,0, 71,0,76,0,79,0,76,0, 81,79,77,0,76,74,72,0, 74,0,71,0,67,0,71,0];
+const chord=[[48,64,67,72],[45,60,64,69],[41,60,65,69],[43,59,62,67],[48,64,67,72],[40,59,64,67],[41,60,65,69],[43,59,65,67]];
+function beat(){
+ if(next<ac.currentTime)next=ac.currentTime+.05;
+ while(next<ac.currentTime+.35){
+  const i=step%64,k=i%8,c=chord[i>>3],soft=step%128>=64,n=tune[i],night=cur===3;
+  if(k===0||k===4)voice(c[0]+(k?7:0),next,.7,.26,tone,'sine');
+  if(k%2)c.slice(1).forEach(m=>voice(m,next,.32,.05,tone));
+  if(n&&!(soft&&k%4)){voice(n,next,.55,.17,tone);voice(n+24,next,.12,.035,tone,'sine')}
+  if(soft&&!(k%2))voice(c[1+(k/2)%3]+12,next,.9,.06,tone,'sine');
+  if(!night&&k%2)puff(next,.05,.03,6500,tone);
+  step++;next+=night?.31:.265;
+ }
+}
+const apply=()=>{const c=conf();$('snd').classList.toggle('off',!(c.m||c.s)||!c.v);if(!ac)return;const t=ac.currentTime;out.gain.setTargetAtTime((c.v/100)**1.5*1.6,t,.03);mus.gain.setTargetAtTime(c.m?.55:0,t,.12);fx.gain.setTargetAtTime(c.s?1:0,t,.02);tone.frequency.setTargetAtTime(cur===3?1100:5200,t,.4);
+ if(c.m&&!tick){next=0;tick=setInterval(beat,90)}else if(!c.m&&tick){clearInterval(tick);tick=0}};
+function wake(){
+ if(!ac){const A=window.AudioContext||window.webkitAudioContext;if(!A)return;
+  ac=new A();out=ac.createGain();out.gain.value=0;const lim=ac.createDynamicsCompressor();out.connect(lim).connect(ac.destination);mus=ac.createGain();mus.gain.value=0;fx=ac.createGain();tone=ac.createBiquadFilter();tone.type='lowpass';tone.connect(mus).connect(out);fx.connect(out);
+  noise=ac.createBuffer(1,ac.sampleRate,ac.sampleRate);const d=noise.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;apply()}
+ if(ac.state!=='running'&&!document.hidden)ac.resume().catch(()=>{});
+}
+for(const e of ['pointerup','keydown','click'])addEventListener(e,wake,true);
+document.addEventListener('visibilitychange',()=>{if(ac)(document.hidden?ac.suspend():ac.resume()).catch(()=>{})});
+const play={
+ pop:t=>{const o=voice(76,t,.12,.22,fx,'sine');o.frequency.exponentialRampToValueAtTime(hz(88),t+.08)},
+ page:t=>{puff(t,.32,.4,700,fx,3800,.8);puff(t+.2,.09,.22,2400,fx,900)},
+ steps:t=>{for(let i=0;i<5;i++){puff(t+i*.21,.06,.5,i%2?420:320,fx,160,1.5);voice(i%2?41:38,t+i*.21,.08,.25,fx,'sine')}},
+ ding:(t,k=0)=>{const m=79+[0,2,5,7,9][k%5];voice(m,t,.5,.17,fx,'sine');voice(m+12,t,.3,.06,fx,'sine')},
+ sigh:t=>{[67,64,60].forEach((m,i)=>voice(m,t+i*.17,.4,.18,fx))},
+ win:t=>{[72,76,79,84].forEach((m,i)=>voice(m,t+i*.1,.6,.18,fx));[76,79,84].forEach(m=>voice(m,t+.45,1.1,.11,fx))},
+ drop:(t,k=0)=>{const o=voice(58+k*3,t,.16,.35,fx,'sine');o.frequency.exponentialRampToValueAtTime(hz(46+k*3),t+.12);const p=voice(60+k*3,t+.13,.14,.28,fx,'sine');p.frequency.exponentialRampToValueAtTime(hz(48+k*3),t+.24);voice(72+[0,2,4,7,12][k],t+.26,.4,.13,fx)},
+ lift:t=>{const o=voice(67,t,.18,.2,fx,'sine');o.frequency.exponentialRampToValueAtTime(hz(55),t+.15)}
+};
+const sfx=(n,k)=>{if(ac&&ac.state==='running'&&$('sOn').checked&&!document.hidden)play[n](ac.currentTime+.01,k)};
+try{const c=JSON.parse(localStorage.getItem('two-ten-snd'));if(c){$('mOn').checked=c.m;$('sOn').checked=c.s;$('vol').value=c.v}}catch(e){}
+$('panel').oninput=()=>{apply();try{localStorage.setItem('two-ten-snd',JSON.stringify(conf()))}catch(e){}};
+$('sOn').onchange=$('vol').onchange=()=>sfx('pop');
+const panel=o=>{$('panel').hidden=!o;$('snd').setAttribute('aria-expanded',o)};
+$('snd').onclick=()=>{panel($('panel').hidden);sfx('pop')};
+addEventListener('pointerdown',e=>{if(!e.target.closest('#panel,#snd'))panel(false)});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('panel').hidden){panel(false);$('snd').focus()}});
+apply();
+
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const mark=()=>{all('nav [data-go]').forEach((b,i)=>i===cur?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));$('prev').disabled=cur===0;$('next').disabled=cur===4};
 const go=(i,jump)=>{i=Math.max(0,Math.min(4,i));book.scrollTo({left:i*book.clientWidth,behavior:jump||calm?'instant':'smooth'})};
-let raf;book.addEventListener('scroll',()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{const n=Math.round(book.scrollLeft/book.clientWidth);if(n!==cur){cur=n;mark();try{history.replaceState(null,'','#'+pages[n].id)}catch(e){}}})});
+let raf;book.addEventListener('scroll',()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{const n=Math.round(book.scrollLeft/book.clientWidth);if(n!==cur){cur=n;mark();sfx('page');apply();try{history.replaceState(null,'','#'+pages[n].id)}catch(e){}}})});
 all('[data-go]').forEach(b=>b.onclick=()=>go(+b.dataset.go));$('prev').onclick=()=>go(cur-1);$('next').onclick=()=>go(cur+1);
-addEventListener('keydown',e=>{if(/TEXTAREA/.test(e.target.tagName))return;if(e.key==='ArrowRight'){e.preventDefault();go(cur+1)}if(e.key==='ArrowLeft'){e.preventDefault();go(cur-1)}});
+addEventListener('keydown',e=>{if(e.target.matches?.('textarea,[type=range]'))return;if(e.key==='ArrowRight'){e.preventDefault();go(cur+1)}if(e.key==='ArrowLeft'){e.preventDefault();go(cur-1)}});
 let width=book.clientWidth;const sizer=new ResizeObserver(()=>{if(book.clientWidth!==width){width=book.clientWidth;go(cur,true)}});sizer.observe(book);
 const fromHash=j=>{const i=pages.findIndex(p=>'#'+p.id===location.hash);if(i>=0)go(i,j)};addEventListener('hashchange',()=>fromHash());
 
@@ -141,16 +197,16 @@ async function trip(y){
  all('.vs li').forEach(l=>l.classList.remove('on'));$('load').style.display='none';$('far').style.transform='';dress(y);at(215);
  for(const [k,q] of (y?['今天賣什麼？']:['今天賣什麼？','有多少袋？','價格多少？']).entries()){
   $('say').textContent=q;await wait(900);
-  flip.style.transform='';$('hop').classList.add('hop');at(375);await wait(1150);
+  flip.style.transform='';$('hop').classList.add('hop');sfx('steps');at(375);await wait(1150);
   $('hop').classList.remove('hop');await wait(y?800:250);
-  flip.style.transform='scaleX(-1)';$('hop').classList.add('hop');
+  flip.style.transform='scaleX(-1)';$('hop').classList.add('hop');sfx('steps');
   if(y){$('load').style.display='';$('far').style.transform='translate(-250px,56px)'}
   at(y?200:215);await wait(1150);$('hop').classList.remove('hop');
-  if(y)for(const l of li){l.classList.add('on');await wait(330)}else li[k].classList.add('on');
+  if(y)for(const [j,l] of li.entries()){l.classList.add('on');sfx('ding',j);await wait(330)}else{li[k].classList.add('on');sfx('ding',k)}
  }
- $('say').textContent=y?'請他進來！':'先休息一下';btn.forEach(b=>b.disabled=false);
+ sfx(y?'win':'sigh');$('say').textContent=y?'請他進來！':'先休息一下';btn.forEach(b=>b.disabled=false);
 }
-$('gb1').onclick=()=>trip(false);$('ga1').onclick=()=>trip(true);
+$('gb1').onclick=()=>{sfx('pop');trip(false)};$('ga1').onclick=()=>{sfx('pop');trip(true)};
 
 // 行動清單
 const todo=[['先問目的','這個資訊要用來做什麼決定？'],['多想一步','對方聽完答案，接著會問什麼？'],['一次帶齊','數量、價格、品質一起查清楚'],['帶回證據','樣品、照片或報價，讓人能判斷'],['附上建議','不只回報，也說說我會怎麼做']];
@@ -162,8 +218,8 @@ const state=()=>({n:$('note').value,t:todo.map((_,i)=>$('t'+i).checked)});
 const show=()=>{const n=state().t.filter(Boolean).length;[...$('fruit').children].forEach((g,i)=>g.classList.toggle('on',i<n*2));$('score').textContent=`收穫 ${n*2} 分`;$('fb').textContent=fb[n]};
 const save=()=>{show();try{localStorage.setItem('two-ten',JSON.stringify(state()))}catch(e){}};
 const start=d=>{let s=d&&d.t?d:null;if(!s)try{s=JSON.parse(localStorage.getItem('two-ten'))}catch(e){}s=s||{n:'',t:[true]};$('note').value=s.n||'';todo.forEach((_,i)=>$('t'+i).checked=!!(s.t||[])[i]);show()};
-$('note').oninput=save;$('todo').onchange=save;
-$('copy').onclick=async()=>{const s=state(),txt=['《兩分耕耘，也能十分收穫》讀書心得',...all('#mine p').map(p=>p.textContent),s.n.trim()&&'我的經驗：'+s.n.trim(),'行動清單：\n'+todo.map(([a,b],i)=>(s.t[i]?'☑ ':'☐ ')+a+'：'+b).join('\n')].filter(Boolean).join('\n\n');try{await navigator.clipboard.writeText(txt);$('msg').textContent='已複製，可以貼到 LINE 或文件裡。'}catch(e){$('msg').textContent='這個瀏覽器不允許複製，請到「心得」頁長按選取文字。'}};
+$('note').oninput=save;$('todo').onchange=e=>{save();const n=state().t.filter(Boolean).length;if(!e.target.checked)sfx('lift');else{sfx('drop',n-1);if(n===5)setTimeout(()=>sfx('win'),450)}};
+$('copy').onclick=async()=>{const s=state(),txt=['《兩分耕耘，也能十分收穫》讀書心得',...all('#mine p').map(p=>p.textContent),s.n.trim()&&'我的經驗：'+s.n.trim(),'行動清單：\n'+todo.map(([a,b],i)=>(s.t[i]?'☑ ':'☐ ')+a+'：'+b).join('\n')].filter(Boolean).join('\n\n');try{await navigator.clipboard.writeText(txt);$('msg').textContent='已複製，可以貼到 LINE 或文件裡。';sfx('ding',3)}catch(e){$('msg').textContent='這個瀏覽器不允許複製，請到「心得」頁長按選取文字。'}};
 start();const hot=window.claude?.hot;hot?.snapshot?.(state);hot?.ready?.(start);
 mark();fromHash(true);
 }
